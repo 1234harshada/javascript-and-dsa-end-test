@@ -1,0 +1,146 @@
+//1. Array elements appearing more than once
+
+function duplicates(arr){
+    let res = [];
+    for(let i=0; i<arr.length; i++){
+        if(arr.indexOf(arr[i]) !== i && !res.includes(arr[i])){
+            res.push(arr[i]);
+        }
+    }
+    return res;
+}
+console.log(duplicates([4,5,9,4,9,2])); 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//2. Rotate 2D matrix 90° clockwise
+
+function rotateMatrix(matrix){
+    let n = matrix.length;
+    let newMatrix = [];
+    for(let i=0; i<n; i++){
+        newMatrix.push([]);
+    }
+    for(let i=0; i<n; i++){
+        for(let j=0; j<n; j++){
+            newMatrix[j][n-1-i] = matrix[i][j];
+        }
+    }
+    return newMatrix;
+}
+console.log(rotateMatrix([[1,2,3],[4,5,6],[7,8,9]])); 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//3. Binary Search
+
+function binarySearch(arr,target){
+    let start=0, end=arr.length-1;
+    while(start<=end){
+        let mid = Math.floor((start+end)/2);
+        if(arr[mid]==target) return mid;
+        else if(arr[mid]<target) start=mid+1;
+        else end=mid-1;
+    }
+    return -1;
+}
+console.log(binarySearch([2,5,7,10,14,20],10)); 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//4. Maximum sum of contiguous subarray of size k
+
+function maxSubarraySum(arr,k){
+    let sum=0;
+    for(let i=0; i<k; i++) sum += arr[i];
+    let maxSum = sum;
+    for(let i=k; i<arr.length; i++){
+        sum = sum - arr[i-k] + arr[i];
+        if(sum>maxSum) maxSum = sum;
+    }
+    return maxSum;
+}
+console.log(maxSubarraySum([2,1,5,1,3,2],3)); 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//5. Longest substring without repeating characters
+
+function longestUniqueSubstring(s){
+    let res="", temp="";
+    for(let char of s){
+        if(temp.includes(char)){
+            temp = temp.slice(temp.indexOf(char)+1);
+        }
+        temp += char;
+        if(temp.length > res.length) res = temp;
+    }
+    return res;
+}
+console.log(longestUniqueSubstring("abcabcbb")); 

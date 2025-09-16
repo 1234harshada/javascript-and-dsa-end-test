@@ -1,0 +1,229 @@
+//1. Explain the difference between var, let, and const. Provide examples of scope differences
+/*
+var -> function scoped, can be redeclared and updated
+let -> block scoped, cannot be redeclared but can be updated
+const -> block scoped, cannot be redeclared or updated
+*/
+function scopeExample(){
+    var a = 1; 
+    let b = 2; 
+    const c = 3; 
+    console.log(a,b,c);
+}
+scopeExample();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//2. What is event delegation in JavaScript? Why is it useful
+/*
+Event delegation is a technique where a parent element handles events for its child elements.
+Useful because it saves memory and works for dynamically added elements.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//3. Explain hoisting with an example for both functions and variables
+/*
+Hoisting is JavaScript's behavior of moving declarations to the top of their scope.
+Variables declared with var -> undefined before assignment
+Functions -> fully hoisted and can be called before declaration
+*/
+console.log(typeof xVar); 
+var xVar = 10;
+console.log(add(2,3)); 
+function add(a,b){ return a+b; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//4. What are closures? Write a simple function demonstrating closure
+/*
+A closure is a function that remembers the variables from its outer scope even after the outer function has finished executing.
+*/
+function counter(){
+    let count=0;
+    return function(){ return ++count; }
+}
+const c1 = counter();
+console.log(c1()); 
+console.log(c1()); 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//5. How does the this keyword work in different contexts (global, object, class, arrow function)
+/*
+Global context -> window (or global in Node)
+Object method -> the object itself
+Class -> the instance of class
+Arrow function -> inherits this from parent scope
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//6. What is the difference between == and === in JavaScript? Why is one preferred over the other
+/*
+== -> compares values only 
+=== -> compares both value and type 
+*/
+console.log(5=='5'); 
+console.log(5==='5'); 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//7. Explain the call(), apply(), and bind() methods with examples
+/*
+call -> calls a function with a given this value and arguments separated by commas
+apply -> calls a function with a given this value and arguments as an array
+bind -> returns a new function with a bound this value
+*/
+const user = {name:'Harshada'};
+function greet(msg, age){ console.log(msg,this.name,age); }
+greet.call(user,'Hi',20);
+greet.apply(user,['Hello',25]);
+const boundGreet = greet.bind(user);
+boundGreet('Hey',30);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//8. What are Promises and async/await? Show how to handle errors properly in both
+/*
+Promises -> handle asynchronous operations
+async/await -> cleaner way to write async code
+Errors can be handled using .catch() for Promises or try/catch for async/await
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+//9. What is event loop in JavaScript? Explain the difference between microtasks and macrotasks with an example
+/*
+Event loop manages execution of multiple tasks in JavaScript.
+Microtasks -> promises, executed before macrotasks
+Macrotasks -> setTimeout, setInterval
+*/
+console.log('Start');
+setTimeout(()=>console.log('Timeout'),0); 
+Promise.resolve().then(()=>console.log('Promise')); 
+console.log('End');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//10. How does JavaScript memory management work? Explain garbage collection briefly
+/*
+JavaScript automatically frees memory that is no longer referenced.
+Garbage collector uses mark-and-sweep algorithm to remove unreferenced objects.
+*/
+let data = {name:'Harshada'};
+data = null; 
